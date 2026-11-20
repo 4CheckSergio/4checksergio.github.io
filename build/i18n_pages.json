@@ -2907,5 +2907,55 @@
   "de": "Diese Studien betreffen Ausdauerathleten nach einer Standardbelastung, keine das Eishockey zwischen den Einsätzen. Die Ruhehaltung auf der Bank ist nicht kontrolliert. Es ist eine Beschreibung für den Staff, kein Teil eines Ermüdungshinweises.",
   "fr": "Ces études portent sur des athlètes d'endurance après un effort standard, aucune sur le hockey sur glace entre les présences. La posture au repos sur le banc n'est pas contrôlée. C'est une description pour le staff, pas un élément d'une alerte de fatigue.",
   "it": "Questi studi riguardano atleti di resistenza dopo uno sforzo standard, nessuno l'hockey su ghiaccio tra un cambio e l'altro. La posizione a riposo in panchina non è controllata. È una descrizione per lo staff, non fa parte di nessun avviso di fatica."
+ },
+ "sc_m10h": {
+  "de": "Lastsprung: ein Lastsignal",
+  "fr": "Saut de charge : un seul signal de charge",
+  "it": "Salto di carico: un solo segnale di carico"
+ },
+ "sc_m10q": {
+  "de": "Lag die Belastung dieses Spielers an mehreren der letzten Tage deutlich über dem, was er gewohnt ist?",
+  "fr": "La charge de ce joueur est-elle restée nettement au-dessus de ce dont il a l'habitude sur plusieurs des derniers jours ?",
+  "it": "Il carico di questo giocatore è rimasto ben sopra il suo abituale in diversi degli ultimi giorni?"
+ },
+ "sc_m10s1": {
+  "de": "Ein Spieler erhält das Signal Lastsprung, wenn sein Skating-Load-Verhältnis oder sein Herzfrequenz-Verhältnis (TRIMP) an mindestens 3 der letzten 5 Tage über 1.3 liegt. Beide Verhältnisse nutzen die oben beschriebenen exponentiell gewichteten Mittel über 5 und 20 Tage.",
+  "fr": "Un joueur reçoit le signal Saut de charge quand son ratio de Skating Load ou son ratio de fréquence cardiaque (TRIMP) dépasse 1.3 sur au moins 3 des 5 derniers jours. Les deux ratios utilisent les moyennes à pondération exponentielle décrites plus haut, sur 5 et 20 jours.",
+  "it": "Un giocatore riceve il segnale Salto di carico quando il suo rapporto di Skating Load o il suo rapporto di frequenza cardiaca (TRIMP) supera 1.3 in almeno 3 degli ultimi 5 giorni. Entrambi i rapporti usano le medie a pesatura esponenziale descritte sopra, su 5 e 20 giorni."
+ },
+ "sc_m10s2": {
+  "de": "Ein Tag zählt nur, wenn der Spieler mindestens 20 Tage Verlauf hat. Es werden Tage gezählt, keine Serie: Ein Ruhetag mitten in einem harten Block löscht das Signal nicht. Ein tiefes Verhältnis wird nie markiert.",
+  "fr": "Un jour ne compte que si le joueur a au moins 20 jours d'historique. On compte des jours, pas une série : un jour de repos au milieu d'un bloc dur n'efface pas le signal. Un ratio bas n'est jamais signalé.",
+  "it": "Un giorno conta solo se il giocatore ha almeno 20 giorni di storia. Si contano i giorni, non una serie: un giorno di riposo in mezzo a un blocco duro non cancella il segnale. Un rapporto basso non viene mai segnalato."
+ },
+ "sc_m10s3": {
+  "de": "Im Signal zeigt ForeCheck auch die letzten 7 Tage des Spielers gegenüber seiner eigenen Durchschnittswoche der letzten 4 Wochen, als + oder - %. Das hilft beim Lesen des Verhältnisses, löst das Signal aber nie allein aus.",
+  "fr": "Dans le signal, ForeCheck montre aussi les 7 derniers jours du joueur face à sa propre semaine moyenne des 4 dernières semaines, en + ou - %. Cela aide à lire le ratio mais ne déclenche jamais le signal seul.",
+  "it": "Nel segnale ForeCheck mostra anche gli ultimi 7 giorni del giocatore rispetto alla sua settimana media delle ultime 4 settimane, come + o - %. Aiuta a leggere il rapporto ma non fa mai scattare il segnale da solo."
+ },
+ "sc_m10s4": {
+  "de": "Die 1.3, die 3 Tage und die 5 Tage sind Club-Einstellungen.",
+  "fr": "Le 1.3, les 3 jours et les 5 jours sont des réglages du club.",
+  "it": "L'1.3, i 3 giorni e i 5 giorni sono impostazioni del club."
+ },
+ "sc_m10w1": {
+  "de": "Wer die letzten 7 Tage mit einer 4-Wochen-Summe vergleicht, die genau diese 7 Tage enthält, setzt dieselben Zahlen auf beide Seiten des Verhältnisses. Diese mathematische Kopplung erzeugt einen Zusammenhang, der nicht in den Daten steckt. Deshalb markiert ForeCheck einen 7-Tage-Sprung nicht mehr allein.",
+  "fr": "Comparer les 7 derniers jours à un total sur 4 semaines qui contient ces mêmes 7 jours met les mêmes chiffres des deux côtés du ratio. Ce couplage mathématique crée un lien qui n'est pas dans les données, donc ForeCheck ne signale plus un saut sur 7 jours à lui seul.",
+  "it": "Confrontare gli ultimi 7 giorni con un totale di 4 settimane che contiene quegli stessi 7 giorni mette gli stessi numeri da entrambe le parti del rapporto. Questo accoppiamento matematico crea un legame che non c'è nei dati, quindi ForeCheck non segnala più da solo un salto sui 7 giorni."
+ },
+ "sc_m10w2": {
+  "de": "Exponentiell gewichtete Mittel sind keine Summen derselben Tage. In einer Saison im Profifussball ging ein Anstieg des gewichteten Verhältnisses mit einem höheren Verletzungsrisiko wenige Tage später einher, und die Autoren hielten es für möglicherweise empfindlicher als das gleitende Verhältnis.",
+  "fr": "Les moyennes à pondération exponentielle ne sont pas des sommes des mêmes jours. Sur une saison de football d'élite, une hausse du ratio pondéré était liée à un risque de blessure plus élevé quelques jours plus tard, et les auteurs l'ont jugé peut-être plus sensible que le ratio glissant.",
+  "it": "Le medie a pesatura esponenziale non sono somme degli stessi giorni. In una stagione di calcio d'élite, un aumento del rapporto pesato era legato a un rischio di infortunio più alto pochi giorni dopo, e gli autori lo hanno giudicato forse più sensibile del rapporto mobile."
+ },
+ "sc_m10w3": {
+  "de": "Kein Lastverhältnis sagt eine einzelne Verletzung gut voraus. In fünf Profifussballteams hing das Verhältnis mit Verletzungen ohne Kontakt zusammen, sagte sie aber schlecht voraus, nahe am Zufall. Bei jugendlichen Eishockeyspielern stieg das Verletzungsrisiko stetig, je stärker die Teilnahme gegenüber den 4 Wochen davor stieg, ohne sicheren Idealbereich. Ein Lastsprung ist darum ein Grund, den Spieler anzuschauen und mit ihm zu reden, kein Risikowert und keine Vorhersage.",
+  "fr": "Aucun ratio de charge ne prédit bien une blessure individuelle. Dans cinq équipes de football d'élite, le ratio était lié aux blessures sans contact mais les prédisait mal, presque au hasard. Chez des hockeyeurs adolescents, le risque de blessure montait régulièrement avec la hausse de la participation par rapport aux 4 semaines précédentes, sans zone idéale sûre. Un Saut de charge est donc une raison de regarder un joueur et de lui parler, pas un score de risque ni une prédiction.",
+  "it": "Nessun rapporto di carico predice bene un singolo infortunio. In cinque squadre di calcio d'élite il rapporto era legato agli infortuni senza contatto ma li prevedeva male, quasi a caso. Nei giocatori di hockey adolescenti il rischio di infortunio saliva in modo costante con l'aumento della partecipazione rispetto alle 4 settimane precedenti, senza una zona ideale sicura. Un Salto di carico è quindi un motivo per guardare il giocatore e parlargli, non un punteggio di rischio né una previsione."
+ },
+ "sc_m10l": {
+  "de": "Die 1.3 und die 3 von 5 Tagen sind die praktische Wahl des Clubs, keine im Eishockey validierten Grenzwerte. Die meisten Studien stammen aus dem Fussball, und die Fenster unterscheiden sich von Studie zu Studie.",
+  "fr": "Le 1.3 et les 3 jours sur 5 sont le choix pratique du club, pas des seuils validés en hockey sur glace. La plupart des études viennent du football, et les fenêtres diffèrent d'une étude à l'autre.",
+  "it": "L'1.3 e i 3 giorni su 5 sono la scelta pratica del club, non soglie validate nell'hockey su ghiaccio. La maggior parte degli studi viene dal calcio, e le finestre cambiano da studio a studio."
  }
 }
