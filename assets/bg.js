@@ -5,7 +5,15 @@
   if (!cv || !cv.getContext) return;
   var ctx = cv.getContext("2d"), mode = hero.getAttribute("data-bg"), W = 0, H = 0, dpr = 1, t0 = performance.now(), running = true;
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var RED = "126,103,254", BLUE = "79,143,232", INK = "217,223,230", GREY = "142,153,164"; // accent violet for highlights (red stays for alerts in the app)
+  // colours: accent violet for highlights (red stays for alerts in the app)
+  var RED, BLUE, INK, GREY, FADE;
+  function palette() {   // light mode (assets/mode.js): the app's light accent, blue and ink
+    var light = document.documentElement.getAttribute("data-theme") === "light";
+    RED = light ? "106,80,240" : "126,103,254"; BLUE = light ? "47,111,214" : "79,143,232";
+    INK = light ? "44,49,57" : "217,223,230"; GREY = light ? "92,101,112" : "142,153,164";
+    FADE = light ? "232,234,238" : "25,30,35";
+  }
+  palette();
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function size() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -53,7 +61,7 @@
       ctx.stroke();
     },
     calendar: function (t) {
-      ctx.fillStyle = "rgba(25,30,35,.18)"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(" + FADE + ",.18)"; ctx.fillRect(0, 0, W, H);
       var cx = W * .78, cy = H * .35;
       P.forEach(function (p) {
         p.a += p.v * 16;
@@ -142,4 +150,5 @@
   window.addEventListener("resize", size);
   size();
   if (still) { for (var i = 0; i < 120; i++) fn(i * 16); } else requestAnimationFrame(loop);
+  document.addEventListener("fc-theme", function () { palette(); if (still) { ctx.clearRect(0, 0, W, H); init(); for (var i = 0; i < 120; i++) fn(i * 16); } });
 })();

@@ -47,12 +47,15 @@ def localize(html, strings, lang, pid):
     # picture alt texts: <img ... data-i18n-alt="key" alt="...">
     html = re.sub(r'data-i18n-alt="([^"]+)" alt="[^"]*"', lambda m: 'data-i18n-alt="%s" alt="%s"' % (m.group(1), strings.get(m.group(1), {}).get(lang, "").replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;") or m.group(0).split('alt="')[1][:-1]), html)
     html = html.replace('<html lang="en">', '<html lang="%s">' % lang, 1)
+    # light/dark button: label in the page language before assets/mode.js runs
+    lm = {"de": "Heller Modus", "fr": "Mode clair", "it": "Modalità chiara"}[lang]
+    html = html.replace('aria-label="Light mode" title="Light mode"', 'aria-label="%s" title="%s"' % (lm, lm))
     # head: translated title, description, canonical and hreflang
     a = html.index("<title>")
     b = html.index("</script>", html.index("application/ld+json")) + len("</script>")
     html = html[:a] + seo.head(pid, lang) + html[b:]
     # assets live one folder up
-    html = re.sub(r'(src|href|poster)="(assets/|favicon\.)', r'\1="../\2', html)
+    html = re.sub(r'(src|srcset|href|poster)="(assets/|favicon\.)', r'\1="../\2', html)
     html = html.replace('"assets/video/', '"../assets/video/')
     html = html.replace("forecheck_explainer_en", "forecheck_explainer_" + lang)
     html = html.replace('srclang="en" label="English"', 'srclang="%s" label="%s"' % (lang, {"de": "Deutsch", "fr": "Français", "it": "Italiano"}[lang]))

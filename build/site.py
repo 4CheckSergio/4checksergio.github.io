@@ -47,6 +47,11 @@ def tt(key, en):
 LOGO = '<svg viewBox="6 12 104 90" fill="currentColor" aria-hidden="true"><polygon points="44,98 57,98 104,16"/><polygon points="62,98 68,98 104,16"/><polygon points="73,98 76,98 104,16"/><polygon points="12,56 32,56 58,98 38,98"/><polygon points="10,52 100,52 100,55.5 10,55.5"/><polygon points="104,16 19,52 11,52"/></svg>'
 
 
+THEME_BTN = ('<button class="themeb" id="theme-btn" type="button" aria-label="Light mode" title="Light mode">'
+             '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+             '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>')
+
+
 def header(active):
     links = "".join('<a href="%s"%s data-i18n="nav_%s">%s</a>' % (href, ' aria-current="page"' if pid == active else "", pid, tt("nav_" + pid, label)) for pid, href, label in PAGES)
     return """<header class="top">
@@ -54,12 +59,13 @@ def header(active):
     <a class="mark" href="index.html" aria-label="ForeCheck home">%s<span>FORECHECK</span></a>
     <nav class="links pages" aria-label="Product">%s</nav>
     <div class="actions">
+      %s
       <label class="lang" title="Language"><span class="sr">Language</span><select id="lang-select" aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option></select></label>
       <a class="btn" href="index.html#contact" data-i18n="cta_talk">%s</a>
     </div>
   </div>
   <details class="menu"><summary data-i18n="menu">%s</summary><nav aria-label="Product">%s</nav></details>
-</header>""" % (LOGO, links, tt("cta_talk", "Talk to us"), tt("menu", "Product"), links)
+</header>""" % (LOGO, links, THEME_BTN, tt("cta_talk", "Talk to us"), tt("menu", "Product"), links)
 
 
 ABOUT = "ForeCheck (fore-check.ch) is science-backed sports performance and athlete monitoring software for coaches and medical staff in team and individual sports: training load and ACWR, heart rate, Wattbike conditioning, strength programming, fitness testing, return to play, wellness check-ins and team calendars. Built first for ice hockey, in Switzerland."
@@ -113,7 +119,16 @@ REAL = {p: "hero_" + p for p in ("hockey", "load", "conditioning", "calendar", "
 def real_shot(name, alt_key="alt_demo", alt="ForeCheck screen with invented demo data"):
     """A crop of the real app (demo club, invented players) from assets/app/new; size read from _sizes.json."""
     w, h = SIZES[name]
-    return '<figure class="appshot"><img src="assets/app/new/%s.webp" width="%d" height="%d" data-i18n-alt="%s" alt="%s" loading="lazy"></figure>' % (name, w, h, alt_key, tt(alt_key, alt))
+    return '<figure class="appshot">%s</figure>' % pic(name, ' width="%d" height="%d" data-i18n-alt="%s" alt="%s" loading="lazy"' % (w, h, alt_key, tt(alt_key, alt)))
+
+
+def pic(name, attrs):
+    """App picture with its light-mode twin (name-light.webp): the <source> follows the device setting,
+    assets/mode.js forces it on or off when the visitor picks a mode with the sun/moon button."""
+    img = '<img src="assets/app/new/%s.webp"%s>' % (name, attrs)
+    if not os.path.exists(os.path.join(ROOT, "assets", "app", "new", name + "-light.webp")):
+        return img
+    return '<picture><source data-lt srcset="assets/app/new/%s-light.webp" media="(prefers-color-scheme: light)">%s</picture>' % (name, img)
 
 
 def hero(pid, room, h1, lead, art):
@@ -814,12 +829,15 @@ def write(builder):
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.png">
+<meta name="color-scheme" content="dark light">
+<script src="assets/mode.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Play:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/pages.css">
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/light.css">
 </head>
 <body class="page-%s">
 %s

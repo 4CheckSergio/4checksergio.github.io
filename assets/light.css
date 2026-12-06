@@ -1,0 +1,69 @@
+/* Light mode (06/12/2026): the app's own light colours (web/assets/style.css :root[data-theme="light"]),
+   switched by assets/mode.js. Loaded last on every page. Dark stays the default look. */
+
+/* the ☀/☾ button, both modes */
+.themeb{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--strong);display:grid;place-items:center;cursor:pointer;padding:0}
+.themeb:hover{border-color:var(--accent)}
+.themeb:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.themeb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.themeb .moon{display:none}
+html:not([data-theme]) .themeb{display:none}   /* no script: no switch */
+html[data-theme="light"] .themeb .sun{display:none}
+html[data-theme="light"] .themeb .moon{display:block}
+@media (max-width:600px){.themeb{width:34px;height:34px}.themeb svg{width:16px;height:16px}}
+picture{display:contents}
+.fit.tilt>picture>img{display:block;width:100%;height:auto}
+
+html[data-theme="light"]{
+  --ice:#e8eaee;
+  --sheet:#f7f8fa;
+  --panel:#ffffff;
+  --raise:#eceef2;
+  --ink:#2c3139;
+  --strong:#14171c;
+  --ink-2:#5c6570;
+  --panel-ink:#2c3139;
+  --line:rgba(25,30,45,.13);
+  --accent:#5a3fe0;
+  --accent-soft:rgba(90,63,224,.12);   /* text colours one step darker than the app's: 4.5:1 for small text on the light page (review 06/12) */
+  --blue:#2f6fd6;
+  --red:#b8221f;
+  --good:#137343;
+  --warn:#7a5b00;
+  --deep:#ffffff;
+  --app:#e8eaee;
+  --app-2:#f7f8fa;
+  --orange:#b8560f;
+  --cyan:#0b7fae;
+  --z1:#6b7280;--z2:#2f6fd6;--z3:#1f9d5c;--z4:#9a7300;--z5:#c73a32;--z7:#7a4fd8;
+  color-scheme:light;
+}
+html[data-theme="light"] header.top{background:color-mix(in srgb,var(--ice) 92%,transparent)}
+html[data-theme="light"] .btn.solid{background:var(--strong);border-color:var(--strong);color:#ffffff}
+
+/* hero backgrounds */
+html[data-theme="light"] .hero{background:radial-gradient(120% 90% at 85% 10%,#f6f7f9 0%,var(--ice) 60%)}
+html[data-theme="light"] section.hx{background:radial-gradient(120% 90% at 85% 10%,#f6f7f9 0%,var(--ice) 60%)}
+html[data-theme="light"] .hx-stage::before{background:radial-gradient(closest-side,rgba(212,42,39,.12),rgba(106,80,240,.14) 55%,transparent)}
+
+/* app pictures: soft shadows instead of the deep night ones */
+html[data-theme="light"] .appshot{background:var(--app);box-shadow:0 30px 70px -40px rgba(20,25,40,.35),0 0 0 6px rgba(20,25,40,.03)}
+html[data-theme="light"] .fart .appshot{box-shadow:0 24px 50px -30px rgba(20,25,40,.35)}
+html[data-theme="light"] .screen{box-shadow:0 30px 70px -40px rgba(20,25,40,.35),0 0 0 6px color-mix(in srgb,var(--ink) 4%,transparent)}
+html[data-theme="light"] .phone,html[data-theme="light"] .fart>.pnl{box-shadow:0 24px 50px -30px rgba(20,25,40,.35)}
+html[data-theme="light"] .fit{background:#ffffff}
+html[data-theme="light"] .fit.tilt{border-color:rgba(20,25,40,.14);box-shadow:-40px 70px 110px -40px rgba(20,25,40,.40),inset 1px 1px 0 rgba(255,255,255,.6);-webkit-box-reflect:below 14px linear-gradient(transparent 72%,rgba(255,255,255,.35))}
+html[data-theme="light"] .fit.tilt::after{background:linear-gradient(112deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 26%,transparent 40%)}
+@media (max-width:640px){html[data-theme="light"] .fit.tilt{-webkit-box-reflect:none}}
+html[data-theme="light"] .float.brief,html[data-theme="light"] .float.say,html[data-theme="light"] .hx .float.ring{box-shadow:0 20px 44px -22px rgba(20,25,40,.35)}
+html[data-theme="light"] .brief{box-shadow:0 24px 50px -30px rgba(20,25,40,.35),0 0 0 1px var(--line)}
+
+/* home tiles */
+html[data-theme="light"] .bt{background:linear-gradient(180deg,#ffffff,#f7f8fa)}
+html[data-theme="light"] .inbox div,html[data-theme="light"] .rg{background:var(--sheet)}
+html[data-theme="light"] .okrow>span:first-child{background:var(--strong);color:#ffffff}
+html[data-theme="light"] .promise a{background:var(--sheet)}
+html[data-theme="light"] .promise{background:var(--panel)}
+
+/* drawn art on the feature pages */
+html[data-theme="light"] .gscale i{background:#ffffff;border-color:#2c3139;box-shadow:0 0 0 1px #8e99a4}
