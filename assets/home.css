@@ -226,3 +226,12 @@
 .tilt-c .rg .num p{font-size:17px}
 .tilt-c .rg .num small{font-size:15px}
 .hx-mob .rg .vl{stroke-dasharray:var(--d) 227}
+/* 05/12/2026 refresh: the hero is the real Today screen (demo data) in the same tilted frame; on phones it stays, flat */
+.fit.tilt>img{display:block;width:100%;height:auto}
+@media (max-width:640px){.fit.tilt,.fit.tilt.in{display:block;transform:none;animation:none;-webkit-box-reflect:none}}
+/* bento tiles with real crops */
+.bt .vis .bshot{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.bt .vis .bshot.tall{aspect-ratio:4/3;object-fit:cover;object-position:top}
+/* seven places */
+@media (min-width:1201px){.rgrid.seven{grid-template-columns:repeat(7,1fr)}}
+@media (min-width:981px) and (max-width:1200px){.rgrid.seven{grid-template-columns:repeat(4,1fr)}}

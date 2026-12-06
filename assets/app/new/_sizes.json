@@ -1,0 +1,98 @@
+{
+ "hero_hockey": [
+  1600,
+  655
+ ],
+ "hero_load": [
+  1600,
+  559
+ ],
+ "hero_conditioning": [
+  1600,
+  1076
+ ],
+ "hero_calendar": [
+  1600,
+  1170
+ ],
+ "hero_strength": [
+  1600,
+  1170
+ ],
+ "hero_rehab": [
+  1600,
+  1170
+ ],
+ "new_load": [
+  1600,
+  458
+ ],
+ "new_conditioning": [
+  1600,
+  702
+ ],
+ "new_calendar": [
+  1600,
+  819
+ ],
+ "new_strength": [
+  1600,
+  655
+ ],
+ "new_players": [
+  834,
+  1112
+ ],
+ "load_strips": [
+  1600,
+  386
+ ],
+ "load_hr": [
+  1600,
+  503
+ ],
+ "load_today": [
+  1200,
+  632
+ ],
+ "cond_ride": [
+  1600,
+  608
+ ],
+ "cal_trips": [
+  1600,
+  386
+ ],
+ "str_sections": [
+  1600,
+  655
+ ],
+ "rh_slots": [
+  1600,
+  655
+ ],
+ "rh_weeks": [
+  1600,
+  281
+ ],
+ "pl_answers": [
+  1600,
+  433
+ ],
+ "hk_skaters": [
+  1600,
+  632
+ ],
+ "home_today": [
+  1600,
+  1170
+ ],
+ "home_load": [
+  1200,
+  439
+ ],
+ "home_checkin": [
+  834,
+  1112
+ ]
+}

@@ -77,12 +77,7 @@ def footer(active):
         t("next", "Next"), nxt[1], nxt[0], tt("nav_" + nxt[0], nxt[2]), t("email_eyebrow", "Email us"), t("footer_demo", "All player examples on this site use invented demo data."), t("footer_about", ABOUT))
 
 
-RAIL = [("", ["Overview"]),
-        ("Load", ["Locker Room", "Match Analysis", "Coach's Office", "Heart Rate", "Goalies"]),
-        ("Training", ["Strength Room", "Conditioning", "Testing Lab"]),
-        ("Planning", ["Calendar", "Season Plan", "Video Room"]),
-        ("Health", ["Rehab Clinic", "Wellness"]),
-        ("Tools", ["Ask ForeCheck"])]
+RAIL = [("", ["Today", "Team", "Games", "Plan", "Training", "Rehab", "Athletes"])]   # the seven places of the app since 12/2026
 MIC = '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
 
 
@@ -111,12 +106,14 @@ def panel(title, body, cls=""):
 
 
 # real app screens (demo club, invented players), shown at the top of each page; method details covered before export
-REAL = {"hockey": ("match", 720), "load": ("locker", 765), "conditioning": ("conditioning", 960), "calendar": ("season", 700),
-        "strength": ("strength", 745), "rehab": ("rehab", 740)}
+SIZES = json.load(open(os.path.join(ROOT, "assets", "app", "new", "_sizes.json"), encoding="utf-8"))
+REAL = {p: "hero_" + p for p in ("hockey", "load", "conditioning", "calendar", "strength", "rehab")}
 
 
-def real_shot(name, h, w=1600):
-    return '<figure class="appshot"><img src="assets/app/real/%s.webp" width="%d" height="%d" alt="ForeCheck with demo data and invented players" loading="lazy"></figure>' % (name, w, h)
+def real_shot(name, alt_key="alt_demo", alt="ForeCheck screen with invented demo data"):
+    """A crop of the real app (demo club, invented players) from assets/app/new; size read from _sizes.json."""
+    w, h = SIZES[name]
+    return '<figure class="appshot"><img src="assets/app/new/%s.webp" width="%d" height="%d" data-i18n-alt="%s" alt="%s" loading="lazy"></figure>' % (name, w, h, alt_key, tt(alt_key, alt))
 
 
 def hero(pid, room, h1, lead, art):
@@ -127,7 +124,7 @@ def hero(pid, room, h1, lead, art):
     <h1>%s</h1>
   </div>
   <div class="wrap shot">%s</div>
-</section>""" % (pid, room, h1, real_shot(*REAL[pid]).replace(' loading="lazy"', ' fetchpriority="high"') if pid in REAL else art)
+</section>""" % (pid, room, h1, real_shot(REAL[pid]).replace(' loading="lazy"', ' fetchpriority="high"') if pid in REAL else art)
 
 
 def rows(items):
@@ -139,20 +136,20 @@ def rows(items):
 
 
 NEW_ROWS = {
-    "load": [("nf_hrz_h", "nf_hr_p", None, "real/heart", 1600, 732)],
-    "conditioning": [("nf_rec_h", "nf_rec_p", None, "workouts", 1600, 1198)],
-    "calendar": [("nf_rink_h", "nf_rink_p", None, "calendar", 1600, 1215)],
-    "strength": [("nf_tl_h", "nf_tl_p", None, "real/testing", 1600, 885)],
-    "players": [("nf_ck_h", "nf_rpe_p", None, "real/checkin", 834, 1112)],
+    "load": [("nf_hrz_h", "nf_hr_p", None, "new_load")],
+    "conditioning": [("nf_rec_h", "nf_rec_p", None, "new_conditioning")],
+    "calendar": [("nf_rink_h", "nf_rink_p", None, "new_calendar")],
+    "strength": [("nf_tl_h", "nf_tl_p", None, "new_strength")],
+    "players": [("nf_ck_h", "nf_rpe_p", None, "new_players")],
 }
 
 
 def new_rows(pid):
     """What is new this season on this page, shown with a real screen from the app (invented players)."""
     out = []
-    for h, p, p2, img, w, ht in NEW_ROWS.get(pid, []):
+    for h, p, p2, img in NEW_ROWS.get(pid, []):
         text = t(p, TR.get(p, {}).get("en", "")) + (" " + t(p2, TR.get(p2, {}).get("en", "")) if p2 else "")
-        art = '<figure class="appshot"><img src="assets/app/%s.webp" width="%d" height="%d" alt="ForeCheck screen with invented demo data" loading="lazy"></figure>' % (img, w, ht)
+        art = real_shot(img)
         out.append((t("new_eyebrow", "New this season"), t(h, TR.get(h, {}).get("en", "")), text, art))
     return out
 
@@ -166,24 +163,24 @@ def answers(qs, eyebrow=None, h2=None):
 
 def page_load():
     chart, acwr = C.load_chart()
-    shot = screen("Locker Room", t("ld_screen_t", "Locker Room"), t("ld_screen_s", "Workload and readiness monitoring"),
+    shot = screen("Team", t("ld_screen_t", "Team · Load"), t("ld_screen_s", "Workload and readiness monitoring"),
                   kpis([(t("k_sessions", "Sessions"), "341", 0), (t("k_trimp", "TRIMP / session"), "125", 0), (t("k_acute", "Acute load"), "498", 0), (t("k_chronic", "Chronic load"), "450", 0), (t("k_hrmax", "HR avg % max"), "75", 0), ("ACWR", "%.2f" % acwr, 1)])
                   + panel(t("ld_p1", "Daily TRIMP, chronic load and ACWR · team average"), chart + '<div class="legend"><i class="lg bar"></i>%s<i class="lg area"></i>%s<i class="lg line"></i>ACWR</div>' % (t("lg_day", "Day TRIMP"), t("lg_chronic", "Chronic load")))
                   + panel(t("ld_p2b", "Every player · ACWR today"), C.player_acwr()))
     feats = [
         (t("ld_f1e", "Ice load"), t("ld_f1h", "Every shift, practice and game, already counted"),
          t("ld_f1p", "Catapult sessions sync on their own a couple of hours after the ice. ForeCheck turns them into volume, intensity and skating demand per player, so nobody exports or merges anything."),
-         panel(t("ld_tbl", "Latest sessions · team average"), table_sessions())),
+         real_shot("load_strips")),
         (t("ld_f2e", "Heart rate"), t("ld_f2h", "Inside the effort, not only the distance"),
          t("ld_f2p2", "Heart-rate zones per player and per session. See who really worked in the red and who cruised."),
-         panel(t("hr_p", "Minutes in heart-rate zones · last game"), C.hr_zones() + '<div class="legend"><i class="lg z1"></i>Z1<i class="lg z2"></i>Z2<i class="lg z3"></i>Z3<i class="lg z4"></i>Z4<i class="lg z5"></i>Z5</div>')),
+         real_shot("load_hr")),
         (t("ld_f3e", "Acute:chronic"), t("ld_f3h", "Spikes flagged before they hurt"),
          t("ld_f3p2", "An acute:chronic workload ratio for every player, with a word on every status, so the conversation starts with the right two names."),
-         flags_card()),
+         real_shot("load_today")),
     ]
     qs = [t("ld_q1", "Who needs less ice today?"), t("ld_q2", "Who is under-loaded and needs extra work?"), t("ld_q3", "Was last night's game harder than usual?"), t("ld_q4", "Is the team load climbing too fast this week?")]
     return ("load", tt("ld_title", "Load monitoring"),
-            hero("load", t("ld_eyebrow", "Locker Room · Heart Rate"), t("ld_h1", 'Know the load.<br><span class="r">Before it bites.</span>'),
+            hero("load", t("ld_eyebrow", "Team · Load · Heart rate"), t("ld_h1", 'Know the load.<br><span class="r">Before it bites.</span>'),
                  t("ld_lead", "Ice load, intensity and heart rate for every player, every session. ForeCheck reads the Catapult data for you and shows only the players who need a different plan today."), shot)
             + rows(new_rows("load") + feats) + answers(qs))
 
@@ -206,7 +203,7 @@ def flags_card():
 
 
 def page_conditioning():
-    shot = screen("Conditioning", t("cd_screen_t", "Conditioning"), t("cd_screen_s", "Off-ice bike sessions · efforts, fatigue, next-time targets"),
+    shot = screen("Training", t("cd_screen_t", "Conditioning"), t("cd_screen_s", "Off-ice bike sessions · efforts, fatigue, next-time targets"),
                   kpis([(t("k_dur", "Duration"), "56:00", 0), (t("k_np", "Average / NP"), "222 / 255 W", 0), (t("k_work", "Work"), "745 kJ", 0), (t("k_hr", "HR avg / max"), "146 / 174", 0), (t("k_best", "Best 5 s"), "834 W", 0), (t("k_ftp", "FTP (est.)"), "223 W", 1)])
                   + panel(t("cd_p1", "Workout · power by zone and heart rate"), C.power_trace() + '<div class="legend"><i class="lg z1"></i>%s<i class="lg z2"></i>%s<i class="lg z7"></i>%s<i class="lg hrl"></i>%s</div>' % (t("lg_rec", "Recovery"), t("lg_end", "Endurance"), t("lg_spr", "Sprint"), t("lg_hr", "Heart rate"))))
     target = '<div class="raise"><b>%s</b><ul><li>%s</li><li>%s</li><li>%s</li></ul></div>' % (
@@ -217,14 +214,14 @@ def page_conditioning():
          panel(t("cd_import", "Rides this week"), rides_list())),
         (t("cd_f2e", "Rep by rep"), t("cd_f2h", "See fatigue inside the set"),
          t("cd_f2p", "Sprints and intervals are split into reps automatically. First versus last rep, decrement score and power per heartbeat show whether the athlete held the quality."),
-         panel(t("cd_reps", "30 × 10 s · 3 sets of 10"), C.rep_bars() + kpis([(t("k_first", "First → last rep"), "433 → 722 W", 0), (t("k_dec", "Decrement"), "12.3%", 0), (t("k_ftpp", "Mean % FTP"), "292%", 1)]))),
+         real_shot("cond_ride")),
         (t("cd_f3e", "Next time"), t("cd_f3h", "A target for the next session, not just a report"),
          t("cd_f3p", "Each block ends with a plain recommendation: raise, hold or lower, with the watts to aim for. The same session name is compared over the weeks."),
          panel(t("cd_tgt", "Recommendation"), target)),
     ]
     qs = [t("cd_q1", "Did the athlete hold power to the last rep?"), t("cd_q2", "What should the next session's target be?"), t("cd_q3", "Is aerobic fitness improving between blocks?"), t("cd_q4", "Who skipped their off-ice work this week?")]
     return ("conditioning", tt("cd_title", "Conditioning"),
-            hero("conditioning", t("cd_eyebrow", "Conditioning · Wattbike"), t("cd_h1", 'Off-ice work, <span class="r">analysed for you.</span>'),
+            hero("conditioning", t("cd_eyebrow", "Training · Conditioning"), t("cd_h1", 'Off-ice work, <span class="r">analysed for you.</span>'),
                  t("cd_lead", "Bike sessions turned into efforts, fatigue and a clear target for next time. Your athletes ride, ForeCheck does the maths."), shot)
             + rows(new_rows("conditioning") + feats) + answers(qs))
 
@@ -263,7 +260,7 @@ def phone_calendar():
 
 
 def page_calendar():
-    shot = screen("Calendar", t("cl_screen_t", "Calendar"), t("cl_screen_s", "Team, groups and every player · games, practices, travel"),
+    shot = screen("Plan", t("cl_screen_t", "Calendar"), t("cl_screen_s", "Team, groups and every player · games, practices, travel"),
                   '<div class="two">%s%s</div>' % (panel(t("cl_p1", "Team calendar"), month_grid()), panel(t("cl_p2", "Season load plan · planned vs done"), C.season_plan() + '<div class="legend"><i class="lg plan"></i>%s<i class="lg done"></i>%s<i class="lg gm"></i>%s</div>' % (t("lg_plan", "Planned"), t("lg_done", "Done"), t("lg_games", "Games")))))
     feats = [
         (t("cl_f1e", "On every phone"), t("cl_f1h", "One link per player, always up to date"),
@@ -271,14 +268,14 @@ def page_calendar():
          phone_calendar()),
         (t("cl_f2e", "Travel strain"), t("cl_f2h", "Heavy road weeks, flagged in advance"),
          t("cl_f2p", "The full league schedule is imported and kept current. Weeks with long bus trips and late arrivals are marked, so recovery is planned before the trip, not after."),
-         panel(t("cl_trip", "Week 42 · travel"), trip_card())),
+         real_shot("cal_trips")),
         (t("cl_f3e", "Season plan"), t("cl_f3h", "Plan the hard weeks and the easy ones"),
          t("cl_f3p", "Weekly load targets for the whole season sit next to the game schedule. As the weeks are played, the real load fills in, so you see straight away when the plan and reality drift apart."),
          panel(t("cl_groups", "Groups"), groups_card())),
     ]
     qs = [t("cl_q1", "Where does everyone need to be this week?"), t("cl_q2", "Which road trips need an extra recovery day?"), t("cl_q3", "Are we on track with the season plan?"), t("cl_q4", "Did every player get the schedule change?")]
     return ("calendar", tt("cl_title", "Calendar & planning"),
-            hero("calendar", t("cl_eyebrow", "Calendar · Season plan"), t("cl_h1", 'Everyone in the <span class="r">right place.</span>'),
+            hero("calendar", t("cl_eyebrow", "Plan · Season · Calendar"), t("cl_h1", 'Everyone in the <span class="r">right place.</span>'),
                  t("cl_lead", "Team, group and individual calendars on every phone, the full game schedule, travel strain and the season load plan in one place."), shot)
             + rows(new_rows("calendar") + feats) + answers(qs))
 
@@ -297,13 +294,13 @@ def page_strength():
     rows_ = [("A1", "Back squat", "4 × 5", "80%"), ("A2", "Copenhagen plank", "3 × 20 s", "—"), ("B1", "Trap-bar jump", "4 × 3", "30%"), ("B2", "Single-leg RDL", "3 × 8", "RPE 7")]
     trs = "".join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td>%s</tr>' % (a, b, c, d, "".join('<td>%s</td>' % kg for kg in kgs(d, i))) for i, (a, b, c, d) in enumerate(rows_))
     table = '<div class="tblwrap"><table class="tbl"><tr><th></th><th data-i18n="th_ex">%s</th><th data-i18n="th_sets">%s</th><th data-i18n="th_load">%s</th><th>#5 D</th><th>#14 F</th><th>#27 F</th></tr>%s</table></div>' % (tt("th_ex", "Exercise"), tt("th_sets", "Sets × reps"), tt("th_load", "Load"), trs)
-    shot = screen("Strength Room", t("st_screen_t", "Strength Room"), t("st_screen_s", "Week 42 · in-season · forwards"),
-                  '<div class="two">%s%s</div>' % (panel(t("st_p1", "Workout · kilos per player from their latest maxes"), table), panel(t("st_p2", "Testing Lab · #27 F vs team"), test_profile())))
+    shot = screen("Training", t("st_screen_t", "Training · Strength"), t("st_screen_s", "Week 42 · in-season · forwards"),
+                  '<div class="two">%s%s</div>' % (panel(t("st_p1", "Workout · kilos per player from their latest maxes"), table), panel(t("st_p2", "Testing · #27 F vs team"), test_profile())))
     feats = [
-        (t("st_f1e", "Strength Room"), t("st_f1h", "Write the week once, every player gets their kilos"),
+        (t("st_f1e", "Strength"), t("st_f1h", "Write the week once, every player gets their kilos"),
          t("st_f1p", "Build a session for the team, a position group or one player, with blocks and supersets. Percentages and RPE turn into kilos from each player's latest maxes."),
-         panel(t("st_lib", "Exercise library"), '<ul class="chips">%s</ul>' % "".join("<li>%s</li>" % e for e in ["Back squat", "Bench press", "Trap-bar deadlift", "Hip thrust", "Nordic curl", "Copenhagen plank", "Pull-up", "Landmine press"]))),
-        (t("st_f2e", "Testing Lab"), t("st_f2h", "Fitness tests that mean something"),
+         real_shot("str_sections")),
+        (t("st_f2e", "Testing"), t("st_f2h", "Fitness tests that mean something"),
          t("st_f2p", "Jumps, sprints, strength and hip tests in one profile per player, scored against the team, against clear thresholds and against the player's own history."),
          panel(t("st_hip", "Hip strength · N/kg"), hip_card())),
         (t("st_f3e", "Linked"), t("st_f3h", "Tests feed the program"),
@@ -312,8 +309,8 @@ def page_strength():
     ]
     qs = [t("st_q1", "What does each player lift this week?"), t("st_q2", "Who is improving and who is slipping?"), t("st_q3", "Is the groin-to-hip balance where it should be?"), t("st_q4", "Which maxes are out of date?")]
     return ("strength", tt("st_title", "Strength & testing"),
-            hero("strength", t("st_eyebrow", "Strength Room · Testing Lab"), t("st_h1", 'Programs that <span class="r">follow the athlete.</span>'),
-                 t("st_lead", "A workout builder that turns percentages into kilos for every player, and a testing lab that shows who is improving and who is slipping."), shot)
+            hero("strength", t("st_eyebrow", "Training · Strength · Testing"), t("st_h1", 'Programs that <span class="r">follow the athlete.</span>'),
+                 t("st_lead", "A workout builder that turns percentages into kilos for every player, and tests that show who is improving and who is slipping."), shot)
             + rows(new_rows("strength") + feats) + answers(qs))
 
 
@@ -356,23 +353,23 @@ def page_rehab():
     st = "".join('<li class="%s"><i>%d</i><span data-i18n="%s">%s</span></li>' % ("done" if i < 3 else "now" if i == 3 else "", i + 1, k, tt(k, s)) for i, (k, s) in enumerate(stages))
     crit = [(t("rc1", "Single-leg hop · 94% of other side"), "ok"), (t("rc2", "Hip ADD:ABD · 1.06"), "ok"), (t("rc3", "Skating load · 82% of pre-injury"), "now"), (t("rc4", "Contact drills · physio sign-off Thu"), "")]
     cr = "".join('<li class="%s">%s</li>' % (c, x) for x, c in crit)
-    shot = screen("Rehab Clinic", t("rh_screen_t", "Rehab Clinic"), t("rh_screen_s", "#5 D · lower-body injury · day 23"),
+    shot = screen("Rehab", t("rh_screen_t", "Rehab"), t("rh_screen_s", "#5 D · lower-body injury · day 23"),
                   '<div class="two">%s%s</div>' % (panel(t("rh_p1", "Return-to-play stage"), '<ol class="stages">%s</ol>' % st + panel(t("rh_crit", "Criteria for the next stage"), '<ul class="crit">%s</ul>' % cr, "inner")),
                                                     panel(t("rh_p2", "Ice load during rehab vs pre-injury baseline"), rehab_chart())))
     feats = [
         (t("rh_f1e", "One view"), t("rh_f1h", "Physio, strength coach and head coach read the same page"),
          t("rh_f1p", "Stage, sessions and progress for every rehabbing player, in words the whole staff understands. Medical details stay with the people who need them."),
-         panel(t("rh_list", "In rehab"), '<ul class="flags"><li class="lo"><b>#5 D</b><span class="v">4/5</span>%s</li><li class="hi"><b>#19 F</b><span class="v">2/5</span>%s</li></ul>' % (t("rh_l1", "On-ice, no contact · sign-off Thu"), t("rh_l2", "Mobility · gym only")))),
+         real_shot("rh_slots")),
         (t("rh_f2e", "Back on the ice"), t("rh_f2h", "Load rebuilt against the player's own baseline"),
          t("rh_f2p", "Catapult data from rehab skates is compared with the player's own pre-injury load, so return-to-play is based on numbers, not on a feeling."),
-         panel(t("rh_sess", "Rehab sessions this week"), '<ul class="trip"><li class="ok"><b>%s</b>%s</li><li class="ok"><b>%s</b>%s</li><li><b>%s</b>%s</li></ul>' % (t("tr_mo", "Mon"), t("rh_w1", "Gym · lower-body strength"), t("tr_tu", "Tue"), t("rh_w2", "Ice · 35 min, no contact"), t("tr_th", "Thu"), t("rh_w3", "Ice · physio test for contact")))),
+         real_shot("rh_weeks")),
         (t("rh_f3e", "In the calendar"), t("rh_f3h", "Rehab sessions where the player sees them"),
          t("rh_f3p", "Rehab sessions go into the player's own calendar, alongside the team schedule, without exposing health details to the rest of the group."),
          phone_calendar()),
     ]
     qs = [t("rh_q1", "When will the player be ready, and for what?"), t("rh_q2", "Is the rehab load close to the player's normal level?"), t("rh_q3", "Who signs off the next stage?"), t("rh_q4", "Does everyone on the staff have the same information?")]
     return ("rehab", tt("rh_title", "Rehab"),
-            hero("rehab", t("rh_eyebrow", "Rehab Clinic"), t("rh_h1", 'Back on the ice <span class="r">on facts.</span>'),
+            hero("rehab", t("rh_eyebrow", "Rehab"), t("rh_h1", 'Back on the ice <span class="r">on facts.</span>'),
                  t("rh_lead", "Every rehabbing player's stage, sessions and load in one view, so the physio, the strength coach and the head coach make the same call."), shot)
             + rows(feats) + answers(qs))
 
@@ -398,11 +395,11 @@ def page_players():
     q = ends + "".join('<li class="g"><span data-i18n="%s">%s</span><span class="gscale"><i style="left:%d%%"></i></span></li>' % (k, tt(k, s), round(v * 100)) for k, s, v in qs_)
     phone = '<div class="phone"><div class="notch"></div><p class="pt">%s</p><ul class="well">%s</ul><p class="sub-ok">%s</p></div>' % (t("pl_how", "How do you feel today?"), q, t("pl_sent", "Sent · thank you"))
     team = panel(t("pl_team", "Team check-in · this morning"), kpis([(t("k_ans", "Answered"), "22 / 25", 0), (t("k_below", "Below own normal"), "3", 0), (t("k_flag", "Flagged"), "2", 1)]) + '<ul class="flags"><li class="hi"><b>#11 F</b><span class="v">↓</span>%s</li><li class="lo"><b>#33 G</b><span class="v">↓</span>%s</li></ul>' % (t("pl_f1b", "Sleep low for three nights"), t("pl_f2", "Soreness high after travel")))
-    shot = screen("Locker Room", t("pl_screen_t", "Players"), t("pl_screen_s", "Morning check-in, calendar and session RPE from the players' phones"), '<div class="two narrow">%s%s</div>' % (phone, team))
+    shot = screen("Athletes", t("pl_screen_t", "Players"), t("pl_screen_s", "Morning check-in, calendar and session RPE from the players' phones"), '<div class="two narrow">%s%s</div>' % (phone, team))
     feats = [
         (t("pl_f1e", "Wellness"), t("pl_f1h", "Twenty seconds in the morning"),
          t("pl_f1p2", "Five quick questions on the phone: sleep, energy, soreness, stress and mood. Each answer is a slide on a grey scale from very badly to very well, with no numbers and no colours, so players answer how they feel, not what score they think the staff want. Staff see who is below their own normal and needs a conversation, not a spreadsheet."),
-         phone),
+         real_shot("pl_answers")),
         (t("pl_f2e", "Session RPE"), t("pl_f2h", "How hard it felt, next to how hard it was"),
          t("pl_f2p", "After each session players rate the effort. ForeCheck sets it next to the Catapult and heart-rate load, so mismatches stand out."),
          panel(t("pl_rpe", "Felt vs measured · last practice"), rpe_card())),
@@ -412,7 +409,7 @@ def page_players():
     ]
     qs = [t("pl_q1", "Who slept badly before today's game?"), t("pl_q2", "Did the practice feel harder than it measured?"), t("pl_q3", "Who hasn't checked in this week?"), t("pl_q4", "Does every player know tomorrow's schedule?")]
     return ("players", tt("pl_title", "For players"),
-            hero("players", t("pl_eyebrow", "Players · Phone"), t("pl_h1", 'Twenty seconds <span class="r">a day.</span>'),
+            hero("players", t("pl_eyebrow", "Athletes · iPad check-in"), t("pl_h1", 'Twenty seconds <span class="r">a day.</span>'),
                  t("pl_lead", "A morning check-in, session effort and a personal calendar on every player's phone. Quick for them, useful for you."), shot)
             + rows(new_rows("players") + feats) + answers(qs))
 
@@ -749,7 +746,7 @@ def hk_md_week():
 
 
 def page_hockey():
-    shot = screen("Match Analysis", t("hk_screen_t", "Match Analysis"), t("hk_screen_s", "Last game · each period as % of the same players' own 1st period"),
+    shot = screen("Games", t("hk_screen_t", "Games"), t("hk_screen_s", "Last game · each period as % of the same players' own 1st period"),
                   kpis([(t("hk_k1", "Skating Load · per player"), "2 480", 0), (t("hk_k2", "Density (SL/min)"), "142", 0), (t("hk_k3", "High-force strides"), "31 %", 0), (t("hk_k4", "3rd period vs 1st"), "−8 %", 1)])
                   + panel(t("hk_p1", "Late-game drop-off · team · % of own 1st period"), hk_dropoff_chart() + '<div class="legend"><i class="lg d1"></i>%s<i class="lg d2"></i>%s</div>' % (t("hk_lg1", "Density (SL/min)"), t("hk_lg2", "% high-force strides"))))
     drop = panel(t("hk_p2", "3rd period · % of his own 1st period"), '<ul class="flags"><li class="hi"><b>#27 F</b><span class="v">84 %%</span>%s</li><li class="hi"><b>#7 D</b><span class="v">79 %%</span>%s</li><li class="lo"><b>#19 F</b><span class="v">101 %%</span>%s</li></ul>' % (
@@ -765,9 +762,9 @@ def page_hockey():
          panel(t("hk_p5b", "Skating Load trend · team"), hk_acwr_chart())),
         (t("hk_f2e", "Density (SL/min)"), t("hk_f2h", "How packed each minute on the ice was"),
          t("hk_f2p2", "Shows how much skating went into each minute a player actually skated, against his own normal."),
-         panel(t("hk_p6", "Last practice · intensity against own normal"), hk_intensity_table())),
+         real_shot("hk_skaters")),
         (t("hk_f3e", "Late-game drop-off"), t("hk_f3h", "Who fades in the third period"),
-         t("hk_f3p", "Match Analysis shows every period as a percentage of the same players' own first period, for density and % high-force strides. Both are per minute or per stride, so a period with more or less ice time is still compared fairly."),
+         t("hk_f3p", "Games shows every period as a percentage of the same players' own first period, for density and % high-force strides. Both are per minute or per stride, so a period with more or less ice time is still compared fairly."),
          drop),
         (t("hk_f4e", "Played vs did not play"), t("hk_f4h", "The players who sat out don't fall behind"),
          t("hk_f4p", "After a game, ForeCheck sets the load of the players who did not play against those who did and drafts their after-game session, so scratched players and extras keep their conditioning instead of losing a week."),
@@ -788,7 +785,7 @@ def page_hockey():
     qs = [t("hk_q1", "Who faded in the third period last night?"), t("hk_q2", "Was today's MD-1 practice denser than this player's normal?"),
           t("hk_q3", "Which players who sat out need a top-up today?"), t("hk_q4", "Was that low skating load really a bike session in the vest?")]
     return ("hockey", tt("hk_title", "Ice hockey"),
-            hero("hockey", t("hk_eyebrow", "Ice hockey · Match Analysis"), t("hk_h1", 'Built on the ice <span class="r">first.</span>'),
+            hero("hockey", t("hk_eyebrow", "Ice hockey · Games"), t("hk_h1", 'Built on the ice <span class="r">first.</span>'),
                  t("hk_lead", "ForeCheck was built with hockey staff on real season data. Every metric was chosen for skating, shifts and the game calendar, and every one is backed by ice-hockey research."), shot)
             + rows(feats) + sci + answers(qs))
 

@@ -44,6 +44,8 @@ def localize(html, strings, lang, pid):
     for key, v in strings.items():
         if lang in v and 'data-i18n="%s"' % key in html:
             html = _replace_inner(html, key, v[lang])
+    # picture alt texts: <img ... data-i18n-alt="key" alt="...">
+    html = re.sub(r'data-i18n-alt="([^"]+)" alt="[^"]*"', lambda m: 'data-i18n-alt="%s" alt="%s"' % (m.group(1), strings.get(m.group(1), {}).get(lang, "").replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;") or m.group(0).split('alt="')[1][:-1]), html)
     html = html.replace('<html lang="en">', '<html lang="%s">' % lang, 1)
     # head: translated title, description, canonical and hreflang
     a = html.index("<title>")

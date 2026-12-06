@@ -1,8 +1,8 @@
 {
  "ld_screen_t": {
-  "de": "Locker Room",
-  "fr": "Locker Room",
-  "it": "Locker Room"
+  "de": "Team · Load",
+  "fr": "Team · Load",
+  "it": "Team · Load"
  },
  "ld_screen_s": {
   "de": "Belastungs- und Bereitschaftsmonitoring",
@@ -195,9 +195,9 @@
   "it": "Monitoraggio del carico"
  },
  "ld_eyebrow": {
-  "de": "Locker Room · Heart Rate",
-  "fr": "Locker Room · Heart Rate",
-  "it": "Locker Room · Heart Rate"
+  "de": "Team · Load · Heart rate",
+  "fr": "Team · Load · Heart rate",
+  "it": "Team · Load · Heart rate"
  },
  "ld_h1": {
   "de": "Die Last kennen.<br><span class=\"r\">Bevor sie zubeisst.</span>",
@@ -465,9 +465,9 @@
   "it": "Condizionamento"
  },
  "cd_eyebrow": {
-  "de": "Conditioning · Wattbike",
-  "fr": "Conditioning · Wattbike",
-  "it": "Conditioning · Wattbike"
+  "de": "Training · Conditioning",
+  "fr": "Training · Conditioning",
+  "it": "Training · Conditioning"
  },
  "cd_h1": {
   "de": "Off-Ice-Training, <span class=\"r\">für Sie ausgewertet.</span>",
@@ -745,9 +745,9 @@
   "it": "Calendario & pianificazione"
  },
  "cl_eyebrow": {
-  "de": "Calendar · Saisonplan",
-  "fr": "Calendar · plan de saison",
-  "it": "Calendar · piano stagionale"
+  "de": "Plan · Season · Calendar",
+  "fr": "Plan · Season · Calendar",
+  "it": "Plan · Season · Calendar"
  },
  "cl_h1": {
   "de": "Alle am <span class=\"r\">richtigen Ort.</span>",
@@ -775,9 +775,9 @@
   "it": "Carico"
  },
  "st_screen_t": {
-  "de": "Strength Room",
-  "fr": "Strength Room",
-  "it": "Strength Room"
+  "de": "Training · Strength",
+  "fr": "Training · Strength",
+  "it": "Training · Strength"
  },
  "st_screen_s": {
   "de": "Woche 42 · Saison · Stürmer",
@@ -790,9 +790,9 @@
   "it": "Allenamento · chili per giocatore dai massimali recenti"
  },
  "st_p2": {
-  "de": "Testing Lab · #27 F vs. Team",
-  "fr": "Testing Lab · #27 F vs équipe",
-  "it": "Testing Lab · #27 F vs squadra"
+  "de": "Testing · #27 F vs. Team",
+  "fr": "Testing · #27 F vs équipe",
+  "it": "Testing · #27 F vs squadra"
  },
  "lg_team": {
   "de": "Teamschnitt",
@@ -800,9 +800,9 @@
   "it": "Media squadra"
  },
  "st_f1e": {
-  "de": "Strength Room",
-  "fr": "Strength Room",
-  "it": "Strength Room"
+  "de": "Strength",
+  "fr": "Strength",
+  "it": "Strength"
  },
  "st_f1h": {
   "de": "Die Woche einmal schreiben, jeder Spieler bekommt seine Kilos",
@@ -820,9 +820,9 @@
   "it": "Libreria esercizi"
  },
  "st_f2e": {
-  "de": "Testing Lab",
-  "fr": "Testing Lab",
-  "it": "Testing Lab"
+  "de": "Testing",
+  "fr": "Testing",
+  "it": "Testing"
  },
  "st_f2h": {
   "de": "Fitnesstests mit Aussagekraft",
@@ -885,9 +885,9 @@
   "it": "Forza & test"
  },
  "st_eyebrow": {
-  "de": "Strength Room · Testing Lab",
-  "fr": "Strength Room · Testing Lab",
-  "it": "Strength Room · Testing Lab"
+  "de": "Training · Strength · Testing",
+  "fr": "Training · Strength · Testing",
+  "it": "Training · Strength · Testing"
  },
  "st_h1": {
   "de": "Programme, die <span class=\"r\">dem Athleten folgen.</span>",
@@ -895,9 +895,9 @@
   "it": "Programmi che <span class=\"r\">seguono l’atleta.</span>"
  },
  "st_lead": {
-  "de": "Ein Workout-Builder, der Prozentwerte für jeden Spieler in Kilos umrechnet, und ein Testing Lab, das zeigt, wer zulegt und wer abfällt.",
-  "fr": "Un générateur de séances qui convertit les pourcentages en kilos pour chaque joueur, et un Testing Lab qui montre qui progresse et qui décroche.",
-  "it": "Un costruttore di allenamenti che trasforma le percentuali in chili per ogni giocatore, e un Testing Lab che mostra chi migliora e chi cala."
+  "de": "Ein Workout-Builder, der Prozentwerte für jeden Spieler in Kilos umrechnet, und Tests, die zeigen, wer zulegt und wer abfällt.",
+  "fr": "Un générateur de séances qui convertit les pourcentages en kilos pour chaque joueur, et des tests qui montrent qui progresse et qui décroche.",
+  "it": "Un costruttore di allenamenti che trasforma le percentuali in chili per ogni giocatore, e dei test che mostrano chi migliora e chi cala."
  },
  "rh_s1": {
   "de": "Schützen",
@@ -945,9 +945,9 @@
   "it": "Esercizi con contatto · via libera del fisio giovedì"
  },
  "rh_screen_t": {
-  "de": "Rehab Clinic",
-  "fr": "Rehab Clinic",
-  "it": "Rehab Clinic"
+  "de": "Rehab",
+  "fr": "Rehab",
+  "it": "Rehab"
  },
  "rh_screen_s": {
   "de": "#5 D · Verletzung Unterkörper · Tag 23",
@@ -1090,9 +1090,9 @@
   "it": "Riabilitazione"
  },
  "rh_eyebrow": {
-  "de": "Rehab Clinic",
-  "fr": "Rehab Clinic",
-  "it": "Rehab Clinic"
+  "de": "Rehab",
+  "fr": "Rehab",
+  "it": "Rehab"
  },
  "rh_h1": {
   "de": "Zurück aufs Eis, <span class=\"r\">auf Fakten gestützt.</span>",
@@ -1250,9 +1250,9 @@
   "it": "Per i giocatori"
  },
  "pl_eyebrow": {
-  "de": "Spieler · Handy",
-  "fr": "Joueurs · téléphone",
-  "it": "Giocatori · telefono"
+  "de": "Athletes · iPad check-in",
+  "fr": "Athletes · iPad check-in",
+  "it": "Athletes · iPad check-in"
  },
  "pl_h1": {
   "de": "Zwanzig Sekunden <span class=\"r\">pro Tag.</span>",
@@ -2230,9 +2230,9 @@
   "it": "Hockey su ghiaccio"
  },
  "hk_eyebrow": {
-  "de": "Eishockey · Match Analysis",
-  "fr": "Hockey sur glace · Match Analysis",
-  "it": "Hockey su ghiaccio · Match Analysis"
+  "de": "Eishockey · Games",
+  "fr": "Hockey sur glace · Games",
+  "it": "Hockey su ghiaccio · Games"
  },
  "hk_h1": {
   "de": "Zuerst für das <span class=\"r\">Eis gebaut.</span>",
@@ -2245,9 +2245,9 @@
   "it": "ForeCheck è stato sviluppato con staff di hockey, su veri dati di stagione. Ogni metrica è stata scelta per il pattinaggio, i cambi e il calendario delle partite, e ognuna è supportata dalla ricerca sull’hockey su ghiaccio."
  },
  "hk_screen_t": {
-  "de": "Match Analysis",
-  "fr": "Match Analysis",
-  "it": "Match Analysis"
+  "de": "Games",
+  "fr": "Games",
+  "it": "Games"
  },
  "hk_screen_s": {
   "de": "Letztes Spiel · jedes Drittel in % des eigenen 1. Drittels derselben Spieler",
@@ -2420,9 +2420,9 @@
   "it": "Chi cala nel terzo tempo"
  },
  "hk_f3p": {
-  "de": "Match Analysis zeigt jedes Drittel als Prozentsatz des eigenen ersten Drittels derselben Spieler, für Dichte und % kraftvolle Schritte. Beide gelten pro Minute oder pro Schritt, so wird auch ein Drittel mit mehr oder weniger Eiszeit fair verglichen.",
-  "fr": "Match Analysis affiche chaque tiers en pourcentage du premier tiers des mêmes joueurs, pour la densité et le % de foulées à forte force. Les deux sont par minute ou par foulée, donc un tiers avec plus ou moins de temps de glace reste comparé équitablement.",
-  "it": "Match Analysis mostra ogni tempo come percentuale del primo tempo degli stessi giocatori, per la densità e la % di falcate ad alta forza. Entrambe sono al minuto o per falcata, quindi anche un tempo con più o meno tempo sul ghiaccio si confronta in modo equo."
+  "de": "Games zeigt jedes Drittel als Prozentsatz des eigenen ersten Drittels derselben Spieler, für Dichte und % kraftvolle Schritte. Beide gelten pro Minute oder pro Schritt, so wird auch ein Drittel mit mehr oder weniger Eiszeit fair verglichen.",
+  "fr": "Games affiche chaque tiers en pourcentage du premier tiers des mêmes joueurs, pour la densité et le % de foulées à forte force. Les deux sont par minute ou par foulée, donc un tiers avec plus ou moins de temps de glace reste comparé équitablement.",
+  "it": "Games mostra ogni tempo come percentuale del primo tempo degli stessi giocatori, per la densità e la % di falcate ad alta forza. Entrambe sono al minuto o per falcata, quindi anche un tempo con più o meno tempo sul ghiaccio si confronta in modo equo."
  },
  "hk_f4e": {
   "de": "Gespielt vs nicht gespielt",
@@ -2613,10 +2613,10 @@
   "it": "Tutto ciò che attende un allenatore in un'unica lista: proposte sulla frequenza cardiaca, check-in, disegni da controllare, importazioni sconosciute. Confermate un intero gruppo in una finestra."
  },
  "nf_hr_p": {
-  "en": "When a strap drops out, ForeCheck shows the gap and proposes what to do. You confirm, and nothing is filled in behind your back.",
-  "de": "Wenn ein Gurt ausfällt, zeigt ForeCheck die Lücke und schlägt vor, was zu tun ist. Sie bestätigen, und nichts wird hinter Ihrem Rücken ergänzt.",
-  "fr": "Quand une ceinture décroche, ForeCheck montre le trou et propose quoi faire. Vous validez, et rien n'est complété dans votre dos.",
-  "it": "Quando una fascia si stacca, ForeCheck mostra il buco e propone cosa fare. Voi confermate, e nulla viene riempito alle vostre spalle."
+  "en": "How far heart rate falls in the minute after a hard shift, game by game, against each player's own normal.",
+  "de": "Wie stark die Herzfrequenz in der Minute nach einem harten Einsatz fällt, Spiel für Spiel, gemessen an der eigenen Norm jedes Spielers.",
+  "fr": "De combien la fréquence cardiaque baisse dans la minute qui suit une présence intense, match après match, par rapport à la norme de chaque joueur.",
+  "it": "Quanto scende la frequenza cardiaca nel minuto dopo un cambio intenso, partita per partita, rispetto alla norma di ogni giocatore."
  },
  "nf_rec_h": {
   "en": "Recommended workouts",
@@ -2810,10 +2810,10 @@
   "it": "Ogni metodo è sulla pagina Scienza: cosa si misura, la ricerca alla base e i suoi limiti."
  },
  "nf_hrz_h": {
-  "en": "Heart rate, period by period",
-  "de": "Herzfrequenz, Drittel für Drittel",
-  "fr": "Fréquence cardiaque, période par période",
-  "it": "Frequenza cardiaca, tempo per tempo"
+  "en": "Recovery after shifts",
+  "de": "Erholung nach den Einsätzen",
+  "fr": "Récupération après les présences",
+  "it": "Recupero dopo i cambi"
  },
  "nf_ck_h": {
   "en": "Tap your photo on the team iPad",
@@ -2822,10 +2822,10 @@
   "it": "Toccate la vostra foto sull'iPad della squadra"
  },
  "nf_tl_h": {
-  "en": "Testing Lab",
-  "de": "Testing Lab",
-  "fr": "Testing Lab",
-  "it": "Testing Lab"
+  "en": "Testing",
+  "de": "Testing",
+  "fr": "Testing",
+  "it": "Testing"
  },
  "nf_tl_p": {
   "en": "Every test, every player, against the standard and against his own history.",
@@ -2957,5 +2957,10 @@
   "de": "Die 1.3 und die 3 von 5 Tagen sind die praktische Wahl des Clubs, keine im Eishockey validierten Grenzwerte. Die meisten Studien stammen aus dem Fussball, und die Fenster unterscheiden sich von Studie zu Studie.",
   "fr": "Le 1.3 et les 3 jours sur 5 sont le choix pratique du club, pas des seuils validés en hockey sur glace. La plupart des études viennent du football, et les fenêtres diffèrent d'une étude à l'autre.",
   "it": "L'1.3 e i 3 giorni su 5 sono la scelta pratica del club, non soglie validate nell'hockey su ghiaccio. La maggior parte degli studi viene dal calcio, e le finestre cambiano da studio a studio."
+ },
+ "alt_demo": {
+  "de": "ForeCheck-Bildschirm mit erfundenen Demodaten",
+  "fr": "Écran ForeCheck avec des données de démonstration inventées",
+  "it": "Schermata di ForeCheck con dati demo inventati"
  }
 }
