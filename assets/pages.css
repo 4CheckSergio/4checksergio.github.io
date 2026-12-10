@@ -19,7 +19,7 @@ nav.pages a[aria-current="page"]{color:var(--ink);box-shadow:0 2px 0 var(--red)}
 nav.pages{gap:16px;font-size:.94rem}nav.pages a,.top .btn{white-space:nowrap}
 @media (max-width:1320px){.top .wrap{gap:12px}.top .btn{padding:10px 16px}}
 @media (max-width:1440px){nav.pages{gap:12px}}
-@media (max-width:1320px){nav.pages{display:none}.menu{display:block}}   /* FR/IT menu labels are longer: collapse before the header gets wider than the screen (10/12/2026) */
+@media (max-width:1360px){nav.pages{display:none}.menu{display:block}}   /* FR/IT menu labels are longer: collapse before the header plus a 17px scrollbar gets wider than the screen (10/12/2026) */
 @media (max-width:420px){.top .btn{padding:10px 14px}.mark{font-size:1.45rem}}
 
 /* hero */
