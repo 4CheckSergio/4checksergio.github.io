@@ -23,6 +23,8 @@ PAGES = {
                 "A twenty-second morning wellness check-in and session RPE on every player's phone, set next to measured load so mismatches stand out."),
     "security": ("Swiss hosting and data security for sports teams | ForeCheck",
                  "Athlete data stored in Switzerland with a Swiss provider, HTTPS only, encrypted nightly backups, role-based access and full data export. Built for the Swiss nFADP."),
+    "legal": ('Privacy and legal notice | ForeCheck',
+              'Who runs ForeCheck and fore-check.ch, how the website handles your data (no tracking, no cookies) and how to reach us.'),
     "science": ("The science behind ForeCheck: load, ACWR and z-scores explained",
                 "How ForeCheck measures and calculates training load, EWMA ACWR, z-scores against each player's own normal, off-feet bike sessions and critical power, with the research behind each method."),
 }
@@ -30,6 +32,14 @@ PAGES = {
 
 # Translated titles and descriptions for the /de/, /fr/ and /it/ pages.
 PAGES_TR = {
+    "legal": {
+        "de": ('Datenschutz und Impressum | ForeCheck',
+               'Wer ForeCheck und fore-check.ch betreibt, wie die Website mit Ihren Daten umgeht (kein Tracking, keine Cookies) und wie Sie uns erreichen.'),
+        "fr": ('Confidentialité et mentions légales | ForeCheck',
+               'Qui exploite ForeCheck et fore-check.ch, comment le site traite vos données (pas de suivi, pas de cookies) et comment nous joindre.'),
+        "it": ('Privacy e note legali | ForeCheck',
+               'Chi gestisce ForeCheck e fore-check.ch, come il sito tratta i vostri dati (nessun tracciamento, nessun cookie) e come contattarci.'),
+    },
     "index": {
         "de": ("ForeCheck | Software für Sport-Performance und Athletenmonitoring",
                "ForeCheck ist wissenschaftlich fundierte Sport-Performance-Software: Trainingsbelastung und ACWR, Kondition, Kraft, Tests, Return to Play und Kalender. Zuerst für Eishockey entwickelt. Entscheidungen statt Vermutungen."),

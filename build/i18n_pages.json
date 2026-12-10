@@ -2962,5 +2962,135 @@
   "de": "ForeCheck-Bildschirm mit erfundenen Demodaten",
   "fr": "Écran ForeCheck avec des données de démonstration inventées",
   "it": "Schermata di ForeCheck con dati demo inventati"
+ },
+ "nav_legal": {
+  "de": "Datenschutz &amp; Impressum",
+  "fr": "Confidentialité &amp; mentions légales",
+  "it": "Privacy &amp; note legali"
+ },
+ "lg_title": {
+  "de": "Datenschutz und Impressum",
+  "fr": "Confidentialité et mentions légales",
+  "it": "Privacy e note legali"
+ },
+ "lg_eyebrow": {
+  "de": "Rechtliches",
+  "fr": "Informations légales",
+  "it": "Informazioni legali"
+ },
+ "lg_h1": {
+  "de": "Datenschutz und <span class=\"r\">Impressum.</span>",
+  "fr": "Confidentialité et <span class=\"r\">mentions légales.</span>",
+  "it": "Privacy e <span class=\"r\">note legali.</span>"
+ },
+ "lg_imp_h": {
+  "de": "Impressum",
+  "fr": "Mentions légales",
+  "it": "Note legali"
+ },
+ "lg_imp_email": {
+  "de": "E-Mail",
+  "fr": "E-mail",
+  "it": "E-mail"
+ },
+ "lg_imp_reg": {
+  "de": "Nicht im Handelsregister eingetragen. Nicht mehrwertsteuerpflichtig.",
+  "fr": "Non inscrite au registre du commerce. Non assujettie à la TVA.",
+  "it": "Non iscritta nel registro di commercio. Non assoggettata all’IVA."
+ },
+ "lg_imp_disc": {
+  "de": "Die Informationen auf dieser Website sind allgemeine Produktinformationen. ForeCheck unterstützt Fachpersonen. Es erteilt keine medizinischen Ratschläge, Diagnosen oder Verletzungsprognosen.",
+  "fr": "Les informations de ce site sont des informations générales sur le produit. ForeCheck aide des professionnels qualifiés. Il ne donne ni conseil médical, ni diagnostic, ni prédiction de blessure.",
+  "it": "Le informazioni su questo sito sono informazioni generali sul prodotto. ForeCheck supporta personale qualificato. Non fornisce consigli medici, diagnosi né previsioni di infortuni."
+ },
+ "lg_pr_h": {
+  "de": "Datenschutzerklärung",
+  "fr": "Déclaration de confidentialité",
+  "it": "Informativa sulla privacy"
+ },
+ "lg_p1_h": {
+  "de": "Verantwortlich",
+  "fr": "Responsable",
+  "it": "Titolare"
+ },
+ "lg_p1": {
+  "de": "Sergio Gaggioni ForeCheck. Für alle Fragen zu Ihren Daten schreiben Sie an info@fore-check.ch.",
+  "fr": "Sergio Gaggioni ForeCheck. Pour toute question sur vos données, écrivez à info@fore-check.ch.",
+  "it": "Sergio Gaggioni ForeCheck. Per qualsiasi domanda sui vostri dati scrivete a info@fore-check.ch."
+ },
+ "lg_p2_h": {
+  "de": "Besuch dieser Website",
+  "fr": "Visite de ce site",
+  "it": "Visita di questo sito"
+ },
+ "lg_p2": {
+  "de": "Diese Website wird bei GitHub Pages (GitHub Inc., USA) gehostet. Um die Website auszuliefern und zu schützen, verarbeitet GitHub Ihre IP-Adresse und technische Daten wie Browser und Uhrzeit in seinen Server-Logs. Wir verwenden keine Analyse-Tools, keine Werbung und keine Tracking-Cookies. Schriften, Bilder und Videos kommen von dieser Website selbst; beim Ansehen einer Seite gehen keine Daten an Google oder andere Unternehmen. Ihre Wahl zwischen hellem und dunklem Modus wird nur in Ihrem eigenen Browser gespeichert.",
+  "fr": "Ce site est hébergé sur GitHub Pages (GitHub Inc., États-Unis). Pour livrer et protéger le site, GitHub traite votre adresse IP et des données techniques comme le navigateur et l’heure dans ses journaux de serveur. Nous n’utilisons ni outil d’analyse, ni publicité, ni cookies de suivi. Les polices, images et vidéos proviennent de ce site même : consulter une page n’envoie aucune donnée à Google ni à une autre entreprise. Votre choix entre mode clair et mode sombre est enregistré uniquement dans votre propre navigateur.",
+  "it": "Questo sito è ospitato su GitHub Pages (GitHub Inc., USA). Per fornire e proteggere il sito, GitHub tratta il vostro indirizzo IP e dati tecnici come browser e ora nei suoi log del server. Non usiamo strumenti di analisi, pubblicità né cookie di tracciamento. Caratteri, immagini e video provengono da questo sito stesso: visitare una pagina non invia dati a Google né ad altre aziende. La vostra scelta tra modalità chiara e scura viene salvata solo nel vostro browser."
+ },
+ "lg_p3_h": {
+  "de": "Suchmaschinen",
+  "fr": "Moteurs de recherche",
+  "it": "Motori di ricerca"
+ },
+ "lg_p3": {
+  "de": "Wir nutzen die Google Search Console und die Bing Webmaster Tools, um zu sehen, wie diese Website in Suchergebnissen erscheint. Sie liefern uns nur zusammengefasste Suchzahlen und speichern nichts auf Ihrem Gerät.",
+  "fr": "Nous utilisons Google Search Console et Bing Webmaster Tools pour voir comment ce site apparaît dans les résultats de recherche. Ils ne nous donnent que des chiffres de recherche globaux et ne déposent rien sur votre appareil.",
+  "it": "Usiamo Google Search Console e Bing Webmaster Tools per vedere come questo sito appare nei risultati di ricerca. Ci forniscono solo dati di ricerca complessivi e non salvano nulla sul vostro dispositivo."
+ },
+ "lg_p4_h": {
+  "de": "E-Mail",
+  "fr": "E-mail",
+  "it": "E-mail"
+ },
+ "lg_p4": {
+  "de": "Wenn Sie an info@fore-check.ch schreiben, verwenden wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihnen zu antworten. Unsere E-Mails werden bei Infomaniak in der Schweiz gehostet. Wir bewahren E-Mails so lange auf, wie die Korrespondenz es erfordert, höchstens zwei Jahre nach der letzten Nachricht, ausser sie werden Teil eines Vertrags.",
+  "fr": "Lorsque vous écrivez à info@fore-check.ch, nous utilisons votre nom, votre adresse e-mail et votre message pour vous répondre. Notre messagerie est hébergée par Infomaniak en Suisse. Nous conservons les e-mails le temps nécessaire à l’échange, au plus deux ans après le dernier message, sauf s’ils font partie d’un contrat.",
+  "it": "Quando scrivete a info@fore-check.ch usiamo il vostro nome, indirizzo e-mail e messaggio per rispondervi. La nostra posta è ospitata da Infomaniak in Svizzera. Conserviamo le e-mail per il tempo necessario alla corrispondenza, al massimo due anni dopo l’ultimo messaggio, salvo che diventino parte di un contratto."
+ },
+ "lg_p5_h": {
+  "de": "Clubs und Staff, die ForeCheck nutzen",
+  "fr": "Clubs et staffs qui utilisent ForeCheck",
+  "it": "Club e staff che usano ForeCheck"
+ },
+ "lg_p5": {
+  "de": "Für Clubs speichern wir Namen, E-Mail-Adressen und Funktionen der Kontaktpersonen, Vertrags- und Rechnungsdaten sowie Support-Anfragen, um den Dienst zu erbringen, Rechnungen zu stellen und Support zu leisten. Buchhaltungsunterlagen bewahren wir zehn Jahre auf, wie es das Schweizer Recht verlangt. Für Staff-Mitglieder, die sich in der App anmelden, speichern wir Name, E-Mail-Adresse, Rolle, das Passwort nur als Einweg-Hash sowie ein Anmeldeprotokoll zur Sicherheit.",
+  "fr": "Pour les clubs, nous conservons les noms, adresses e-mail et fonctions des personnes de contact, les données de contrat et de facturation et les demandes de support, afin de fournir le service, facturer et fournir le support. Les pièces comptables sont conservées dix ans, comme l’exige le droit suisse. Pour les membres du staff qui se connectent à l’application, nous conservons le nom, l’adresse e-mail, le rôle, le mot de passe uniquement sous forme de hachage à sens unique, et un journal des connexions pour la sécurité.",
+  "it": "Per i club conserviamo nomi, indirizzi e-mail e ruoli delle persone di contatto, dati contrattuali e di fatturazione e richieste di supporto, per fornire il servizio, fatturare e dare assistenza. La documentazione contabile è conservata dieci anni, come richiede il diritto svizzero. Per i membri dello staff che accedono all’app conserviamo nome, indirizzo e-mail, ruolo, la password solo come hash irreversibile e un registro degli accessi per la sicurezza."
+ },
+ "lg_p6_h": {
+  "de": "Athletendaten",
+  "fr": "Données des athlètes",
+  "it": "Dati degli atleti"
+ },
+ "lg_p6": {
+  "de": "ForeCheck verarbeitet Athletendaten nur im Auftrag des Clubs, der ForeCheck nutzt. Der Club entscheidet, was erfasst wird, und ist dafür verantwortlich; wenden Sie sich deshalb zuerst an Ihren Club. Erhalten wir eine Anfrage zu Athletendaten, leiten wir sie an den Club weiter. ForeCheck speichert Clubdaten auf Servern in der Schweiz.",
+  "fr": "ForeCheck traite les données des athlètes uniquement pour le compte du club qui l’utilise. Le club décide de ce qui est collecté et en est responsable : adressez-vous donc d’abord à votre club. Si nous recevons une demande concernant des données d’athlètes, nous la transmettons au club. ForeCheck stocke les données des clubs sur des serveurs en Suisse.",
+  "it": "ForeCheck tratta i dati degli atleti solo per conto del club che lo utilizza. Il club decide cosa raccogliere e ne è responsabile: rivolgetevi quindi prima al vostro club. Se riceviamo una richiesta sui dati di un atleta, la inoltriamo al club. ForeCheck conserva i dati dei club su server in Svizzera."
+ },
+ "lg_p7_h": {
+  "de": "Daten im Ausland",
+  "fr": "Données à l’étranger",
+  "it": "Dati all’estero"
+ },
+ "lg_p7": {
+  "de": "Die Daten bleiben in der Schweiz, ausser beim Hosting der Website (GitHub, USA) und bei optionalen Funktionen, die ein Club einschalten kann. Die Liste dieser Anbieter erhalten Sie auf Anfrage.",
+  "fr": "Les données restent en Suisse, sauf pour l’hébergement du site (GitHub, États-Unis) et les fonctions optionnelles qu’un club peut choisir d’activer. La liste de ces fournisseurs est disponible sur demande.",
+  "it": "I dati restano in Svizzera, tranne per l’hosting del sito (GitHub, USA) e le funzioni opzionali che un club può decidere di attivare. L’elenco di questi fornitori è disponibile su richiesta."
+ },
+ "lg_p8_h": {
+  "de": "Ihre Rechte",
+  "fr": "Vos droits",
+  "it": "I vostri diritti"
+ },
+ "lg_p8": {
+  "de": "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, der Bearbeitung widersprechen oder eine Kopie erhalten: Schreiben Sie an info@fore-check.ch. Sie können sich auch beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB, edoeb.admin.ch) oder, in der EU, bei Ihrer nationalen Datenschutzbehörde beschweren.",
+  "fr": "Vous pouvez demander à consulter, corriger ou supprimer vos données, vous opposer à leur traitement ou en recevoir une copie : écrivez à info@fore-check.ch. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT, edoeb.admin.ch) ou, dans l’UE, à votre autorité nationale de protection des données.",
+  "it": "Potete chiedere di consultare, correggere o cancellare i vostri dati, opporvi al loro trattamento o riceverne una copia: scrivete a info@fore-check.ch. Potete anche rivolgervi all’Incaricato federale della protezione dei dati e della trasparenza (IFPDT, edoeb.admin.ch) o, nell’UE, alla vostra autorità nazionale di protezione dei dati."
+ },
+ "lg_updated": {
+  "de": "Stand: 10. Dezember 2026",
+  "fr": "Dernière mise à jour : 10 décembre 2026",
+  "it": "Ultimo aggiornamento: 10 dicembre 2026"
  }
 }
