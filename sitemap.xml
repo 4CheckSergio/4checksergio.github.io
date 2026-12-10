@@ -361,6 +361,46 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fore-check.ch/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fore-check.ch/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fore-check.ch/de/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fore-check.ch/fr/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://fore-check.ch/it/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fore-check.ch/legal.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fore-check.ch/de/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fore-check.ch/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fore-check.ch/de/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fore-check.ch/fr/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://fore-check.ch/it/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fore-check.ch/legal.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fore-check.ch/fr/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fore-check.ch/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fore-check.ch/de/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fore-check.ch/fr/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://fore-check.ch/it/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fore-check.ch/legal.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fore-check.ch/it/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fore-check.ch/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://fore-check.ch/de/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fore-check.ch/fr/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://fore-check.ch/it/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fore-check.ch/legal.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fore-check.ch/science.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://fore-check.ch/science.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://fore-check.ch/de/science.html"/>

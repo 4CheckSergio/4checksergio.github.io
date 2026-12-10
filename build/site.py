@@ -72,15 +72,15 @@ ABOUT = "ForeCheck (fore-check.ch) is science-backed sports performance and athl
 
 
 def footer(active):
-    nxt = PAGES[(next(i for i, p in enumerate(PAGES) if p[0] == active) + 1) % len(PAGES)]
+    nxt = PAGES[(next((i for i, p in enumerate(PAGES) if p[0] == active), -1) + 1) % len(PAGES)]   # pages outside the menu (legal) point to the first page
     return """<section class="next">
   <div class="wrap next-row">
     <div><p class="eyebrow">%s</p><a class="next-link" href="%s" data-i18n="nav_%s">%s</a></div>
     <div class="contact"><span class="eyebrow">%s</span><a href="mailto:info@fore-check.ch">info@fore-check.ch</a></div>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 ForeCheck · info@fore-check.ch</span>%s</div><div class="wrap"><span class="about">%s</span></div></footer>""" % (
-        t("next", "Next"), nxt[1], nxt[0], tt("nav_" + nxt[0], nxt[2]), t("email_eyebrow", "Email us"), t("footer_demo", "All player examples on this site use invented demo data."), t("footer_about", ABOUT))
+<footer><div class="wrap"><span>© 2026 ForeCheck · info@fore-check.ch · <a href="legal.html" data-i18n="nav_legal">%s</a></span>%s</div><div class="wrap"><span class="about">%s</span></div></footer>""" % (
+        t("next", "Next"), nxt[1], nxt[0], tt("nav_" + nxt[0], nxt[2]), t("email_eyebrow", "Email us"), tt("nav_legal", "Privacy &amp; legal notice"), t("footer_demo", "All player examples on this site use invented demo data."), t("footer_about", ABOUT))
 
 
 RAIL = [("", ["Today", "Team", "Games", "Plan", "Training", "Rehab", "Athletes"])]   # the seven places of the app since 12/2026
@@ -464,6 +464,28 @@ def page_security():
             hero("security", t("sx_eyebrow", "Security · Swiss hosting"), t("sx_h1", 'Swiss data. <span class="r">Swiss servers.</span>'),
                  t("sx_lead", "Player data is health data. ForeCheck keeps it in Switzerland, encrypted on the way and in the backups, and only in front of the people who need it."), shot)
             + rows(feats) + answers(qs, t("sx_qa_e", "Questions clubs ask"), t("sx_qa_h", "Answered before you ask")))
+
+
+# ---------------------------------------------------------------- privacy and legal notice (footer link, not in the menu)
+
+def page_legal():
+    imprint = ('<p class="addr"><b>Sergio Gaggioni ForeCheck</b><br>%s<br>Tiefenaustrasse 127<br>3004 Bern<br>%s</p>'
+               '<p>%s: <a href="mailto:info@fore-check.ch">info@fore-check.ch</a></p><p>%s</p><p>%s</p>') % (
+        t('lg_imp_form', 'Sole proprietorship of Sergio Gaggioni'), t('lg_imp_country', 'Switzerland'), t('lg_imp_email', 'Email'), t('lg_imp_reg', 'Not entered in the commercial register. Not registered for VAT.'), t('lg_imp_disc', 'The information on this website is general product information. ForeCheck supports qualified staff. It does not give medical advice, diagnoses or injury predictions.'))
+    privacy = "".join([
+        '<h3>%s</h3><p>%s</p>' % (t('lg_p1_h', 'Who is responsible'), t('lg_p1', 'Sergio Gaggioni, Sergio Gaggioni ForeCheck, at the address above. For any question about your data, write to info@fore-check.ch.')),
+        '<h3>%s</h3><p>%s</p>' % (t('lg_p2_h', 'Visiting this website'), t('lg_p2', 'This website is hosted on GitHub Pages (GitHub Inc., USA). To deliver and protect the site, GitHub processes your IP address and technical data such as browser and time in its server logs. We use no analytics, no advertising and no tracking cookies. Fonts, pictures and videos come from this website itself, so viewing a page sends no data to Google or any other company. Your choice of light or dark mode is saved only in your own browser.')),
+        '<h3>%s</h3><p>%s</p>' % (t('lg_p3_h', 'Search engines'), t('lg_p3', 'We use Google Search Console and Bing Webmaster Tools to see how this site appears in search results. They give us only overall search figures and place nothing on your device.')),
+        '<h3>%s</h3><p>%s</p>' % (t('lg_p4_h', 'Email'), t('lg_p4', 'When you write to info@fore-check.ch, we use your name, email address and message to answer you. Our email is hosted by Infomaniak in Switzerland. We keep emails as long as the conversation needs, and at most two years after the last message, unless they become part of a contract.')),
+        '<h3>%s</h3><p>%s</p>' % (t('lg_p5_h', 'Clubs and staff who use ForeCheck'), t('lg_p5', 'For clubs we keep the contact persons’ names, email addresses and roles, contract and billing data and support requests, to provide the service, send invoices and give support. Bookkeeping records are kept for ten years, as Swiss law requires. For staff who sign in to the app we keep name, email address, role, the password only as a one-way hash, and a sign-in log for security.')),
+        '<h3>%s</h3><p>%s</p>' % (t('lg_p6_h', 'Athlete data'), t('lg_p6', 'ForeCheck processes athlete data only on behalf of the club that uses it. The club decides what is collected and is responsible for it, so please contact your club first. If we receive a request about athlete data, we pass it on to the club. ForeCheck stores club data on servers in Switzerland.')),
+        '<h3>%s</h3><p>%s</p>' % (t('lg_p7_h', 'Data abroad'), t('lg_p7', 'Data stays in Switzerland, except for the website hosting (GitHub, USA) and optional features that a club can choose to turn on. The list of these providers is available on request.')),
+        '<h3>%s</h3><p>%s</p>' % (t('lg_p8_h', 'Your rights'), t('lg_p8', 'You can ask to see, correct or delete your data, object to its use, or receive a copy: write to info@fore-check.ch. You can also complain to the Swiss Federal Data Protection and Information Commissioner (FDPIC, edoeb.admin.ch) or, in the EU, to your national data protection authority.')),
+    ])
+    return ("legal", tt("lg_title", 'Privacy and legal notice'),
+            '<section class="legal"><div class="wrap"><p class="eyebrow">%s</p><h1>%s</h1>'
+            '<article><h2>%s</h2>%s<h2>%s</h2>%s<p class="upd">%s</p></article></div></section>' % (
+                t('lg_eyebrow', 'Legal'), t('lg_h1', 'Privacy and <span class="r">legal notice.</span>'), t('lg_imp_h', 'Legal notice'), imprint, t('lg_pr_h', 'Privacy notice'), privacy, t('lg_updated', 'Last updated: 10 December 2026')))
 
 
 # ---------------------------------------------------------------- science
@@ -856,7 +878,7 @@ def write(builder):
 
 if __name__ == "__main__":
     allen = {}
-    for b in (page_hockey, page_load, page_conditioning, page_calendar, page_strength, page_rehab, page_players, page_security, page_science):
+    for b in (page_hockey, page_load, page_conditioning, page_calendar, page_strength, page_rehab, page_players, page_security, page_science, page_legal):
         print(*write(b))
         allen.update({k: v["en"] for k, v in _dict.items()})
     missing = {k: v for k, v in allen.items() if not all(l in TR.get(k, {}) for l in ("de", "fr", "it"))}
