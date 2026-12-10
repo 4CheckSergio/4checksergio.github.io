@@ -2995,8 +2995,8 @@
  },
  "lg_imp_reg": {
   "de": "Nicht im Handelsregister eingetragen. Nicht mehrwertsteuerpflichtig.",
-  "fr": "Non inscrite au registre du commerce. Non assujettie à la TVA.",
-  "it": "Non iscritta nel registro di commercio. Non assoggettata all’IVA."
+  "fr": "Pas d’inscription au registre du commerce. Pas d’assujettissement à la TVA.",
+  "it": "Nessuna iscrizione nel registro di commercio. Nessun assoggettamento all’IVA."
  },
  "lg_imp_disc": {
   "de": "Die Informationen auf dieser Website sind allgemeine Produktinformationen. ForeCheck unterstützt Fachpersonen. Es erteilt keine medizinischen Ratschläge, Diagnosen oder Verletzungsprognosen.",
