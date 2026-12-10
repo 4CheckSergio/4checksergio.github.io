@@ -2976,7 +2976,7 @@
  "lg_eyebrow": {
   "de": "Rechtliches",
   "fr": "Informations légales",
-  "it": "Note legali"
+  "it": "Informazioni legali"
  },
  "lg_h1": {
   "de": "Datenschutz und <span class=\"r\">Impressum.</span>",
@@ -3065,7 +3065,7 @@
  },
  "lg_p5": {
   "de": "Für Clubs speichern wir Namen, E-Mail-Adressen und Funktionen der Kontaktpersonen, Vertrags- und Rechnungsdaten sowie Support-Anfragen, um den Dienst zu erbringen, Rechnungen zu stellen und Support zu leisten. Buchhaltungsunterlagen bewahren wir zehn Jahre auf, wie es das Schweizer Recht verlangt. Für Staff-Mitglieder, die sich in der App anmelden, speichern wir Name, E-Mail-Adresse, Rolle, das Passwort nur als Einweg-Hash sowie ein Anmeldeprotokoll zur Sicherheit.",
-  "fr": "Pour les clubs, nous conservons les noms, adresses e-mail et fonctions des personnes de contact, les données de contrat et de facturation et les demandes de support, afin de fournir le service, facturer et assister. Les pièces comptables sont conservées dix ans, comme l’exige le droit suisse. Pour les membres du staff qui se connectent à l’application, nous conservons le nom, l’adresse e-mail, le rôle, le mot de passe uniquement sous forme de hachage à sens unique, et un journal des connexions pour la sécurité.",
+  "fr": "Pour les clubs, nous conservons les noms, adresses e-mail et fonctions des personnes de contact, les données de contrat et de facturation et les demandes de support, afin de fournir le service, facturer et fournir le support. Les pièces comptables sont conservées dix ans, comme l’exige le droit suisse. Pour les membres du staff qui se connectent à l’application, nous conservons le nom, l’adresse e-mail, le rôle, le mot de passe uniquement sous forme de hachage à sens unique, et un journal des connexions pour la sécurité.",
   "it": "Per i club conserviamo nomi, indirizzi e-mail e ruoli delle persone di contatto, dati contrattuali e di fatturazione e richieste di supporto, per fornire il servizio, fatturare e dare assistenza. La documentazione contabile è conservata dieci anni, come richiede il diritto svizzero. Per i membri dello staff che accedono all’app conserviamo nome, indirizzo e-mail, ruolo, la password solo come hash irreversibile e un registro degli accessi per la sicurezza."
  },
  "lg_p6_h": {
@@ -3095,8 +3095,8 @@
  },
  "lg_p8": {
   "de": "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, der Bearbeitung widersprechen oder eine Kopie erhalten: Schreiben Sie an info@fore-check.ch. Sie können sich auch beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB, edoeb.admin.ch) oder, in der EU, bei Ihrer nationalen Datenschutzbehörde beschweren.",
-  "fr": "Vous pouvez demander à consulter, corriger ou supprimer vos données, vous opposer à leur utilisation ou en recevoir une copie : écrivez à info@fore-check.ch. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT, edoeb.admin.ch) ou, dans l’UE, à votre autorité nationale de protection des données.",
-  "it": "Potete chiedere di consultare, correggere o cancellare i vostri dati, opporvi al loro uso o riceverne una copia: scrivete a info@fore-check.ch. Potete anche rivolgervi all’Incaricato federale della protezione dei dati e della trasparenza (IFPDT, edoeb.admin.ch) o, nell’UE, alla vostra autorità nazionale di protezione dei dati."
+  "fr": "Vous pouvez demander à consulter, corriger ou supprimer vos données, vous opposer à leur traitement ou en recevoir une copie : écrivez à info@fore-check.ch. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT, edoeb.admin.ch) ou, dans l’UE, à votre autorité nationale de protection des données.",
+  "it": "Potete chiedere di consultare, correggere o cancellare i vostri dati, opporvi al loro trattamento o riceverne una copia: scrivete a info@fore-check.ch. Potete anche rivolgervi all’Incaricato federale della protezione dei dati e della trasparenza (IFPDT, edoeb.admin.ch) o, nell’UE, alla vostra autorità nazionale di protezione dei dati."
  },
  "lg_updated": {
   "de": "Stand: 10. Dezember 2026",
